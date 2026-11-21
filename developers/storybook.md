@@ -409,7 +409,6 @@ const tms = createStorybookAddon({ config, request: (url, init) => handler(new R
 | Typing a letter in the panel triggers a Storybook shortcut | It should not: key events are stopped at the panel. Check that nothing else re-dispatches them. |
 
 | The story shows the bundled text although the panel shows a newer one | The message needs the formatter, so it is only replaced on the story's next render: change the Locale and back, or an arg. If it is plain text, look for a failed read in the browser's network tab. |
-
 ## Example
 
 The [demo app](./demo-app#storybook) has a Storybook with the addon set up,

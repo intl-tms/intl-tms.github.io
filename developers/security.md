@@ -83,7 +83,8 @@ follow one should check again with `isHttpUrl`.
 Off unless configured, by an explicit list of exact origins. There is no
 wildcard: building the handler with `*` throws. Cookies and credentials are a
 separate explicit choice. Every response to a listed origin names it, errors
-included, and every response declares `Vary: Origin`.
+included, and every response from a handler with a cross-origin policy
+declares `Vary: Origin`, so no cache serves one caller's answer to another.
 
 ## Cross-site request protection for writes
 

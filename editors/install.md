@@ -18,7 +18,8 @@ site until you switch it on there.
 2. Click the **Intl TMS** icon. The window says `Edit mode on <website>` so you
    can see which website you are switching.
 3. Paste the **Config URL** you were given for that website. It is a full
-   address beginning with `https://`.
+   address beginning with `https://`, or `http://` for a website running on
+   your own machine.
 4. Click **On**.
 
 The first time, Chrome asks:

@@ -346,11 +346,10 @@ That address, `http://localhost:3000/api/tms/config`, is your **Config URL**.
 
 ## 10. Edit a text
 
-1. Build and load the Extension. It links the Core from the `core` folder you
-   cloned in step 1, so clone it next to that folder:
+1. Build and load the Extension. It installs the Core from npm, so it can be
+   cloned anywhere:
 
    ```bash
-   cd ..
    git clone https://github.com/intl-tms/extension.git
    cd extension
    pnpm install
