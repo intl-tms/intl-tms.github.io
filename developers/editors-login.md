@@ -24,6 +24,11 @@ reads the result through the `authorize` check you build with `sessionCheck`.
 These are carried out by your code, not by the Core, which owns no session.
 If you choose other values, do so knowingly.
 
+The two figures are this page's to state. An editing token, which the Core
+does own, defaults to the same ones, exported as
+`EDITING_TOKEN_LIFETIME_MS` and `EDITING_TOKEN_RECHECK_MS`: read them rather
+than writing the numbers again.
+
 ## What the Core gives you
 
 ```ts
@@ -258,9 +263,8 @@ alike. Ask for a recipe if you need one.
 A published Storybook usually runs on another site, where the session cookie
 does not travel, so it signs in through a pop-up on this login and edits with
 a short-lived editing token: see [The Storybook addon](./storybook#_5-let-editors-sign-in).
-The token follows the same rules as a session (10 hours from sign-in,
-re-checked every hour, judged by your check), using two more things from your
-sessions:
+The token follows [the same rules as a session](#the-rules-and-why) and is
+judged by your check, using two more things from your sessions:
 
 - **`forPairing`**: the signed-in user of a request, with the grant and the
   sign-in time, for the pop-up. The demo's `sessions.ts` has it.

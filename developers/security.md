@@ -38,9 +38,10 @@ has the setup and a recipe. In short, with the reasons there:
 - **The login for Editors is separate from any customer login**: its own
   sign-in address, cookie and session settings. A customer session never
   authorizes editing.
-- **A session lasts at most 10 hours**, and the account and its Editor role are
-  checked with the identity provider **at least every hour**, so a withdrawn
-  Editor loses access within the hour.
+- **A session expires on a fixed schedule, and the account and its Editor role
+  are re-checked with the identity provider while it lives**, so a withdrawn
+  Editor loses access within one re-check. The figures, and the reasoning for
+  them, are in [the rules](./editors-login#the-rules-and-why).
 - **The endpoints are on the same site as the pages**, because browsers do not
   send a session cookie to another site.
 - **Storybook signs in through a pop-up on your login**, which hands it a
@@ -83,7 +84,8 @@ follow one should check again with `isHttpUrl`.
 Off unless configured, by an explicit list of exact origins. There is no
 wildcard: building the handler with `*` throws. Cookies and credentials are a
 separate explicit choice. Every response to a listed origin names it, errors
-included, and every response declares `Vary: Origin`.
+included, and every response from a handler with a cross-origin policy
+declares `Vary: Origin`, so no cache serves one caller's answer to another.
 
 ## Cross-site request protection for writes
 

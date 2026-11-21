@@ -7,7 +7,7 @@ is still just a key.
 | Method | Path | Operation | Answers |
 | --- | --- | --- | --- |
 | GET | `/config` | read | The resolved configuration, plus `access: { name?, write }` for this caller |
-| GET | `/keys/{key}` | read | `{ meta?, locales }`, with only the Locales that have a stored row |
+| GET | `/keys/{key}` | read | [`{ meta?, locales }`](#facts-about-a-key), with only the Locales that have a stored row |
 | PUT | `/keys/{key}` | write | One Locale's partial write; `{ ok: true }` |
 | POST | `/usage` | write | One page's sightings; `{ ok: true, count }` |
 | GET | `/usage/{key}` | read | Where a key is used, most recent first; `[]` when none |
@@ -27,8 +27,37 @@ served without asking `authorize` first: each decides for itself.
 | POST | `/pair/end` | Ends the token in the `tms-editing-token` header; `204`. |
 
 Storybook sends the token in the `tms-editing-token` header on every other
-request. The token begins with `tmset_`, ends 10 hours after the sign-in it
-came from, and is judged by your `authorize` like a session.
+request. The token begins with `tmset_`, ends a fixed time after the sign-in
+it came from (`EDITING_TOKEN_LIFETIME_MS`, overridable with `lifetimeMs`), and
+is judged by your `authorize` like a session.
+
+## Facts about a key
+
+The `meta` of a read answers facts that belong to no single Locale. The Core
+defines the shape and consumes it, but owns no way to produce it: it comes
+from the optional `metadata` of `createHandler`, called with the key on every
+read. Return nothing and the answer carries no `meta`, which is the default.
+
+```ts
+const handler = createHandler({
+  config,
+  adapter,
+  authorize,
+  metadata: async (key) => ({ sourceMessage: sourceCatalog[key], description: notes[key] }),
+});
+```
+
+| Member | What it is |
+| --- | --- |
+| `sourceMessage` | The text the key was written for. The panel reads it as the authority on that key's wording: it fills the Source Locale's row when nothing is stored for it, and the tag guard compares a draft against it. Supply it only if the source text really does live in your code. |
+| `description` | A note for translators. |
+| `references` | Where the key is referenced from: `{ path, line? }`. |
+| `orphan` | Nothing references the key any more. |
+
+Every member is optional. Only `sourceMessage` changes what an Editor sees
+today; the rest travel for editing tools to use. Passing `metadata` adds
+`meta` to the served `capabilities`, so a tool can tell whether asking is
+worthwhile.
 
 ## Writes and conflicts
 

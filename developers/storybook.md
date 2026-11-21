@@ -128,9 +128,11 @@ it **pairs**:
 4. Storybook sends the token with every request to your website, and keeps it
    in that browser tab only: a reload keeps it, closing the tab forgets it.
 
-The token lives as long as a session: it ends 10 hours after the sign-in it
-came from, and the account and role are checked with your identity provider
-again every hour. Your `authorize` judges a token's user exactly as a
+The token lives as long as a session: it ends a fixed time after the sign-in
+it came from, and the account and role are re-checked with your identity
+provider while it lives (see
+[the rules](./editors-login#the-rules-and-why), and `lifetimeMs` and
+`recheckEveryMs` below). Your `authorize` judges a token's user exactly as a
 session's, so the Editor role and your editing switch apply to both.
 
 ### On the website
@@ -170,7 +172,7 @@ export const handler = createHandler({
 | `signIn` | `(returnTo) => address`: your sign-in page, which sends the Editor to `returnTo`, a path on your website, afterwards. Accept only a path there, never another site. |
 | `session` | `(request) => { user, grant, signedInAt, checkedAt? }` or nothing: the Editors' session on the pop-up's request. `grant` is what your identity provider needs to check the user again (for Microsoft, the refresh token). |
 | `recheck` | `(user, grant) => { active: false }` or `{ active: true, user, grant }`: the user as they are now, for your check to judge. |
-| `lifetimeMs`, `recheckEveryMs` | 10 hours and one hour unless you choose otherwise. |
+| `lifetimeMs`, `recheckEveryMs` | How long a token lives, and how often its account is re-checked. They default to `EDITING_TOKEN_LIFETIME_MS` (10 hours) and `EDITING_TOKEN_RECHECK_MS` (one hour), both exported from `@intl-tms/core`. |
 
 - **List every Storybook origin in `cors.origins`.** The pop-up hands a code
   to no other origin, so another website cannot open it and collect a
@@ -400,14 +402,13 @@ const tms = createStorybookAddon({ config, request: (url, init) => handler(new R
 | A row is missing for a Locale | The panel shows the Locales of the configuration. Check `locales` in `resolveConfig`. |
 | Saving shows `✗` and the console reports a blocked cross-origin request | Storybook's origin is not in `cors.origins`. The website answers `403`, and the browser keeps the answer from the addon. |
 | The panel shows no **Sign in**, and "could not be loaded … status 401" | The website does not offer Storybook's sign-in: pass `pairing` to `createHandler` (see [step 5](#_5-let-editors-sign-in)). |
-| Saving shows `✗ (401)` and the panel says the sign-in has ended | The editing token ended: 10 hours passed, the account was disabled, or the Editor was signed out. What was typed is kept: sign in again and save. |
+| Saving shows `✗ (401)` and the panel says the sign-in has ended | The editing token ended: its lifetime ran out, the account was disabled, or the Editor was signed out. What was typed is kept: sign in again and save. |
 | The panel says the browser blocked the sign-in pop-up | Allow pop-ups for the Storybook's address. A custom sign-in view must call `signIn()` directly in the click handler. |
 | The pop-up says "This sign-in was not asked for by a workbench this website knows" | The Storybook's origin is not in `cors.origins`, or is written differently (scheme, port). |
 | The pop-up says it "cannot reach the workbench" | The pop-up lost its link to Storybook, usually because of a `Cross-Origin-Opener-Policy` header on the website's pages. Exempt `{basePath}/pair` and the sign-in pages from it. |
 | Saving fails and the status line does not say why | Open **Diagnostics** in the panel: the `why` entry has the status and the website's reason for each Locale. |
 | The wrong row is marked "shown now" | The addon could not tell the story's Locale. Pass a `locale` function. |
 | Typing a letter in the panel triggers a Storybook shortcut | It should not: key events are stopped at the panel. Check that nothing else re-dispatches them. |
-
 | The story shows the bundled text although the panel shows a newer one | The message needs the formatter, so it is only replaced on the story's next render: change the Locale and back, or an arg. If it is plain text, look for a failed read in the browser's network tab. |
 
 ## Example
