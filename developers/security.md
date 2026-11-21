@@ -20,12 +20,24 @@ Intl TMS is under active development and is **not ready for production**.
 Use it on local and test environments only.
 :::
 
-## The Toggle protects nothing
+## The Toggle is a switch, not a guard
 
-The cookie `tms-edit=1` is a user-interface switch that tells your website to
-mark its Catalog. Anyone can set a cookie. Protection lives in `authorize`,
-never in the Toggle. Mark pages with `isEditingRequest(request, authorize)`, so
-the Toggle marks a page only for a signed-in Editor.
+The cookie `tms-edit=1` asks your website to mark its Catalog. Anyone can set
+a cookie, so the Toggle decides nothing about who may edit — and a marked page
+carries every rendered string's translation key, so it is not something to
+hand to any visitor who asks.
+
+What guards it is the check you pass alongside it:
+
+```ts
+const marked = await isEditingRequest(request, authorize);
+```
+
+With the check, a page is marked only when the Toggle is set **and**
+`authorize` allows reading, so a visitor who sets the cookie, or a customer
+signed in to your other login, gets the page everyone else gets. Called
+without a check, `isEditingRequest(request)` lets the Toggle alone decide: use
+it only where unmarked and marked pages are equally public.
 
 ## Editors sign in with a login of their own
 
