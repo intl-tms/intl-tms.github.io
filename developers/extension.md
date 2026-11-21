@@ -11,8 +11,10 @@ Editor uses it is in the [Editor guide](/editors/).
 
 For the Extension to work, a website must:
 
-- mark its message Catalog with the Core's `markCatalog` when the request
-  carries the cookie `tms-edit=1`, and not otherwise;
+- mark its message Catalog with the Core's `markCatalog` when
+  `isEditingRequest(request, authorize)` says the request is an editing
+  session — the cookie `tms-edit=1` and an Editor the check allows — and not
+  otherwise;
 - serve the Core's request handler, whose `/config` address is the Config URL
   an Editor pastes;
 - declare each page's language in `<html lang>`, spelled as (or matching, up

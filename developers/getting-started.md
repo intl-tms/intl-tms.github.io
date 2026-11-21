@@ -416,8 +416,10 @@ Nothing in the Core is specific to Next.js or next-intl. Any website does the
 same three things:
 
 1. Call `resolveConfig` once, at boot.
-2. Pass the assembled messages through `markCatalog` when the request carries
-   the cookie `tms-edit=1`, and not otherwise.
+2. Pass the assembled messages through `markCatalog` when
+   `isEditingRequest(request, authorize)` says so: the cookie `tms-edit=1` and
+   an Editor your check allows. Not otherwise, and not on the cookie alone —
+   see [the Toggle](./security#the-toggle-is-a-switch-not-a-guard).
 3. Mount the function `createHandler` returns at the path of `basePath`, for
    GET, PUT and POST.
 
