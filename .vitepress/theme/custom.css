@@ -22,7 +22,10 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--vp-c-danger-1);
-  background-color: var(--vp-c-danger-soft);
+  /* The soft token is a translucent tint. The banner is fixed, so it needs an
+     opaque base under that tint or the page scrolls visibly through it. */
+  background-color: var(--vp-c-bg);
+  background-image: linear-gradient(var(--vp-c-danger-soft), var(--vp-c-danger-soft));
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
