@@ -42,6 +42,22 @@ Pass it to `createHandler` as `adapter`.
 An adapter never answers HTTP and never validates input: the handler hands it
 only validated, rebuilt data.
 
+### Optional operations
+
+The four above are the whole required surface, and the whole surface the
+handler calls. An adapter may also implement `saveValueIf`, `saveValues`,
+`getValuesMany`, `deleteValue` or `reportStaticUsage`, and
+`detectAdapterCapabilities(adapter)` reports which of them it has, as
+`conflicts-atomic`, `batch-write`, `bulk-read`, `delete` and `static-usage`.
+
+Nothing in the Core calls them yet: the wire contract has no route for an
+atomic conflict, a batch write, a bulk read or a delete, and the handler does
+not put the detected capabilities into the served configuration. Implementing
+one prepares for a later release; it does not switch anything on, and no
+editing tool will see it advertised. The configuration serves `conflicts`,
+`usage` when a usage endpoint is configured, and `meta` when `createHandler`
+is given [`metadata`](./wire-contract#facts-about-a-key).
+
 An adapter typed for one configuration is a compile error to hand to a handler
 built for another; an untyped adapter fits any configuration.
 
