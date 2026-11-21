@@ -12,6 +12,9 @@ export default defineConfig({
   srcExclude: ['README.md'],
 
   themeConfig: {
+    // The Extension's icon, copied from that repository; see public/icon.svg.
+    logo: '/icon.svg',
+
     nav: [
       {text: 'Developers', link: '/developers/', activeMatch: '^/developers/'},
       {text: 'Editors', link: '/editors/', activeMatch: '^/editors/'},
