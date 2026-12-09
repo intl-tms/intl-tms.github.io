@@ -14,8 +14,7 @@ site until you switch it on there. Chrome keeps it up to date by itself.
 
 ### Load it from source
 
-Before the extension is in the Chrome Web Store, or to try a version that is
-not released yet, load it from a folder instead:
+To try a version that is not released yet, load it from a folder instead:
 
 1. Get the extension's `dist` folder from your developer. (Developers: see
    [Building it](/developers/extension#building-it).)
