@@ -92,7 +92,7 @@ export default defineConfig({
       ]
     },
 
-    socialLinks: [{icon: 'github', link: `${org}/demo-app`}],
+    socialLinks: [{icon: 'github', link: org}],
     search: {provider: 'local'},
     editLink: {
       pattern: `${org}/intl-tms.github.io/edit/main/:path`,
