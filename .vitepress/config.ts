@@ -10,6 +10,12 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['README.md'],
+  head: [
+    // The Extension's own marks: the small one is what it ships at 16 and 32px.
+    ['link', {rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg'}],
+    ['meta', {name: 'theme-color', content: '#fbf8f4', media: '(prefers-color-scheme: light)'}],
+    ['meta', {name: 'theme-color', content: '#1e1a18', media: '(prefers-color-scheme: dark)'}]
+  ],
 
   themeConfig: {
     // The Extension's icon, copied from that repository; see public/icon.svg.
@@ -86,7 +92,7 @@ export default defineConfig({
       ]
     },
 
-    socialLinks: [{icon: 'github', link: `${org}/demo-app`}],
+    socialLinks: [{icon: 'github', link: org}],
     search: {provider: 'local'},
     editLink: {
       pattern: `${org}/intl-tms.github.io/edit/main/:path`,

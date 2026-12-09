@@ -1,0 +1,328 @@
+/*
+  The docs site wears the Extension's look: chalk and stone, coffee-black text
+  and primary action, walnut as the single accent, and one serif for display.
+
+  The values are the Extension's static/tokens.css (see its DESIGN.md), copied
+  under the same names and then mapped onto VitePress's own variables. Change
+  a value there first and copy it here; never invent one in this file.
+*/
+
+/* ------------------------------------------------------------------ */
+/* Tokens, as the Extension names them                                 */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --surface: #fbf8f4;
+  --surface-raised: #f5efe7;
+  --surface-sunken: #ece4d8;
+
+  --border: #e4dacd;
+  --border-input: #928575;
+
+  --text: #322828;
+  --text-muted: #5c4f48;
+  --text-subtle: #6e6058;
+
+  --primary: #322828;
+  --primary-text: #fbf8f4;
+
+  --accent: #7a5f45;
+  --accent-strong: #4f3d2e;
+  --accent-tint: #f1e8dc;
+  --accent-ring: #e6d9c7;
+  --accent-border: #b59c82;
+
+  --danger: #b03a26;
+  --danger-text: #8a2a1b;
+  --danger-tint: #f8e9e3;
+
+  --warning: #a6761a;
+  --warning-text: #6f4f0f;
+  --warning-tint: #f7efdc;
+
+  --success: #4d7a3c;
+  --success-text: #3d6430;
+
+  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-group: 6px;
+  --radius-control: 4px;
+  --ring: 3px;
+}
+
+/* VitePress switches theme with a class on <html>; the values are the Extension's dark block. */
+.dark {
+  --surface: #1e1a18;
+  --surface-raised: #26211f;
+  --surface-sunken: #2f2926;
+
+  --border: #3b3330;
+  --border-input: #7d7069;
+
+  --text: #f2ebe3;
+  --text-muted: #cbbfb4;
+  --text-subtle: #a8998d;
+
+  --primary: #f2ebe3;
+  --primary-text: #322828;
+
+  --accent: #c8a582;
+  --accent-strong: #e3cbb0;
+  --accent-tint: #3a2f26;
+  --accent-ring: #4a3c30;
+  --accent-border: #9c8064;
+
+  --danger: #e98a76;
+  --danger-text: #f2b3a4;
+  --danger-tint: #3a1c16;
+
+  --warning: #e0b453;
+  --warning-text: #f0d38f;
+  --warning-tint: #382c12;
+
+  --success: #8fbf78;
+  --success-text: #aed69a;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mapped onto VitePress                                               */
+/* ------------------------------------------------------------------ */
+
+:root,
+.dark {
+  /* Ground. */
+  --vp-c-bg: var(--surface);
+  --vp-c-bg-alt: var(--surface-raised);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-bg-soft: var(--surface-raised);
+
+  --vp-c-border: var(--border-input);
+  --vp-c-divider: var(--border);
+  --vp-c-gutter: var(--border);
+
+  /* Text. */
+  --vp-c-text-1: var(--text);
+  --vp-c-text-2: var(--text-muted);
+  --vp-c-text-3: var(--text-subtle);
+
+  /* Neutral fills: stone, never a cool grey. */
+  --vp-c-default-1: var(--border);
+  --vp-c-default-2: var(--surface-sunken);
+  --vp-c-default-3: var(--surface-raised);
+  --vp-c-default-soft: var(--surface-sunken);
+
+  /* The accent is walnut: links, the current page, focus. */
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-strong);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-tint);
+
+  /* Callouts. No violet anywhere: "important" reads as the accent. */
+  --vp-c-tip-1: var(--accent-strong);
+  --vp-c-tip-2: var(--accent);
+  --vp-c-tip-3: var(--accent);
+  --vp-c-tip-soft: var(--accent-tint);
+
+  --vp-c-note-1: var(--text-muted);
+  --vp-c-note-2: var(--text-muted);
+  --vp-c-note-3: var(--text-subtle);
+  --vp-c-note-soft: var(--surface-raised);
+
+  --vp-c-important-1: var(--accent-strong);
+  --vp-c-important-2: var(--accent);
+  --vp-c-important-3: var(--accent);
+  --vp-c-important-soft: var(--accent-tint);
+
+  --vp-c-warning-1: var(--warning-text);
+  --vp-c-warning-2: var(--warning);
+  --vp-c-warning-3: var(--warning);
+  --vp-c-warning-soft: var(--warning-tint);
+
+  --vp-c-danger-1: var(--danger-text);
+  --vp-c-danger-2: var(--danger);
+  --vp-c-danger-3: var(--danger);
+  --vp-c-danger-soft: var(--danger-tint);
+
+  --vp-c-caution-1: var(--danger-text);
+  --vp-c-caution-2: var(--danger);
+  --vp-c-caution-3: var(--danger);
+  --vp-c-caution-soft: var(--danger-tint);
+
+  --vp-c-success-1: var(--success-text);
+  --vp-c-success-2: var(--success);
+  --vp-c-success-3: var(--success);
+  --vp-c-success-soft: var(--surface-raised);
+
+  /* The primary action is coffee-black, not the accent — as in the panel's Save all. */
+  --vp-button-brand-border: var(--primary);
+  --vp-button-brand-text: var(--primary-text);
+  --vp-button-brand-bg: var(--primary);
+  --vp-button-brand-hover-border: var(--accent-strong);
+  --vp-button-brand-hover-text: var(--primary-text);
+  --vp-button-brand-hover-bg: var(--accent-strong);
+  --vp-button-brand-active-border: var(--accent-strong);
+  --vp-button-brand-active-text: var(--primary-text);
+  --vp-button-brand-active-bg: var(--accent-strong);
+
+  /* A secondary action is an outlined button on the ground, like Cancel. */
+  --vp-button-alt-border: var(--border-input);
+  --vp-button-alt-text: var(--text);
+  --vp-button-alt-bg: var(--surface);
+  --vp-button-alt-hover-border: var(--text-muted);
+  --vp-button-alt-hover-text: var(--text);
+  --vp-button-alt-hover-bg: var(--surface-raised);
+  --vp-button-alt-active-border: var(--text-muted);
+  --vp-button-alt-active-text: var(--text);
+  --vp-button-alt-active-bg: var(--surface-sunken);
+
+  /* Type. */
+  --vp-font-family-base: var(--font-ui);
+  --vp-font-family-mono: var(--font-mono);
+
+  /* Inline code reads like a key chip in the panel: stone ground, text colour. */
+  --vp-code-color: var(--text);
+  --vp-code-bg: var(--surface-sunken);
+  --vp-code-block-bg: var(--surface-raised);
+  --vp-code-copy-code-bg: var(--surface-sunken);
+  --vp-code-copy-code-hover-bg: var(--surface-sunken);
+  --vp-code-tab-bg: var(--surface-raised);
+  --vp-code-tab-divider: var(--border);
+
+  /* Home. */
+  --vp-home-hero-name-color: var(--text);
+  --vp-home-hero-name-background: transparent;
+  --vp-home-hero-image-background-image: radial-gradient(
+    closest-side,
+    var(--accent-tint),
+    transparent
+  );
+  --vp-home-hero-image-filter: blur(24px);
+
+  --vp-nav-bg-color: var(--surface);
+  --vp-local-nav-bg-color: var(--surface);
+  --vp-sidebar-bg-color: var(--surface-raised);
+  --vp-local-search-highlight-bg: var(--accent-tint);
+  --vp-local-search-highlight-text: var(--text);
+
+  --vp-custom-block-info-border: var(--border);
+  --vp-custom-block-info-text: var(--text-muted);
+  --vp-custom-block-info-bg: var(--surface-raised);
+  --vp-custom-block-info-code-bg: var(--surface-sunken);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shapes                                                              */
+/* ------------------------------------------------------------------ */
+
+::selection {
+  background: var(--accent-ring);
+  color: var(--text);
+}
+
+/* The panel's focus: a walnut outline, never the browser's blue. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Buttons are rectangles with a small radius, as in the panel — not pills. */
+.VPButton {
+  border-radius: var(--radius-group) !important;
+  font-weight: 500 !important;
+}
+
+/* One serif, for display: the product name, the hero, and a page's title. */
+.VPNavBarTitle .title,
+.VPHero .name,
+.VPHero .text,
+.vp-doc h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.VPHero .text {
+  font-weight: 500;
+}
+
+/* Headings stay sentence case and quiet sans below the title. */
+.vp-doc h2 {
+  border-top-color: var(--border);
+  letter-spacing: -0.01em;
+}
+
+/* A box around a container is decoration: cards sit on the ground with a hairline. */
+.VPFeature {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-group) !important;
+  background: var(--surface) !important;
+  transition: border-color 0.2s;
+}
+
+.VPFeature.link:hover {
+  border-color: var(--accent-border) !important;
+}
+
+.VPFeature .title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.custom-block,
+.vp-doc div[class*="language-"],
+.vp-code-group .tabs {
+  border-radius: var(--radius-group);
+}
+
+.vp-doc .vp-code-group div[class*="language-"] {
+  border-radius: 0 0 var(--radius-group) var(--radius-group);
+}
+
+.vp-doc .vp-code-group .tabs {
+  border-radius: var(--radius-group) var(--radius-group) 0 0;
+}
+
+/* Inline code: a mono chip, as keys and Locale codes are in the panel. */
+.vp-doc :not(pre) > code {
+  border-radius: var(--radius-control);
+}
+
+/* Tables: hairlines, a raised header, no zebra. */
+.vp-doc table {
+  border-collapse: collapse;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+
+.vp-doc th {
+  background: var(--surface-raised);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border-color: var(--border);
+}
+
+/* Links in prose: walnut, underlined so colour is never the only signal. */
+.vp-doc a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+/* Search and inputs keep a 3:1 border: an input's box is an affordance. */
+.DocSearch-Button,
+.VPLocalSearchBox .search-bar {
+  border-radius: var(--radius-group) !important;
+}
