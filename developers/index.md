@@ -1,11 +1,5 @@
 # How it works
 
-::: danger Under development
-Intl TMS is not ready for production. The API can change between any two
-releases, and some protections are not built yet.
-[Read why](./security#not-ready-for-production).
-:::
-
 Intl TMS is an in-context translation management system. A website renders
 translated text; Intl TMS makes every rendered string carry an invisible
 identifier of the translation key it came from. An editing tool running on the

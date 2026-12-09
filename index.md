@@ -31,12 +31,6 @@ features:
     details: Web-standard APIs only. The request handler is one function from a Request to a Response.
 ---
 
-::: danger Under development, not for production
-The API can change between any two releases, and some protections are not
-built yet. Use it on local and test environments only.
-[Read why](/developers/security#not-ready-for-production).
-:::
-
 ## What it is, and what it is not
 
 Intl TMS is **not an internationalization library**. It does not load

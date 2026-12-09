@@ -2,22 +2,17 @@
 
 **Read this before you ship.**
 
-## Not ready for production
+## What you are responsible for
 
-::: danger Under development
-Intl TMS is under active development and is **not ready for production**.
-
+::: warning Your website guards the endpoints
 - **The Core is not an identity provider.** Your website signs Editors in;
   every request is allowed or denied by the `authorize` check you build, and it
   is only as safe as that check and your login.
+- **The Core sets no limit on request body size or request rate.** Set both in
+  your server or proxy in front of the request handler.
 - **The demo app's sign-in is not authentication.** Its stand-in identity
-  provider lets anyone pick any demo account. Its session and checks are real.
-- **The API can change between any two releases**, including the request
-  handler, the wire contract and the storage adapter interface.
-- Several protections are not built yet, among them size limits on request
-  bodies and rate limits.
-
-Use it on local and test environments only.
+  provider lets anyone pick any demo account. Copy its session and checks, not
+  its sign-in.
 :::
 
 ## The Toggle is a switch, not a guard
