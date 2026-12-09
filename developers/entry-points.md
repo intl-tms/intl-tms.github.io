@@ -37,6 +37,7 @@ The list of public names on each entry is pinned by a test.
 | Locale | `resolveLocale` |
 | Refusals | `readSignInDescriptor`, `readHelpText`, `isHelpText`, `HELP_TEXT_MAX_LENGTH` |
 | Usage helpers | `aggregateUsage`, `isHttpUrl` |
+| History | `readHistoryEntry` |
 | Panel store | `createPanelStore` |
 | Panel logic | `buildChanges`, `changedColumns`, `shouldRenderToolbar`, `resolveToolbarFilters`, `visibleLocales`, `hiddenErrors`, `usagePath`, `relativeTime`, `conflictNotice`, `explainSaveFailure`, `fieldText`, `PANEL_TEXT` |
 | Shared rule | `isSharedKey`, `SHARED_NOTICE` |
