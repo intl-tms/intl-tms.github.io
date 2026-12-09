@@ -70,8 +70,9 @@ entry.
 ### The Core ships one view
 
 Until the addon the Core had no view code. It now has `createPanelView`, plain
-DOM over the panel store with the same Diagnostics pane as the Extension's
-panel, reachable only from the Storybook entry. The website
+DOM over the panel store, reachable only from the Storybook entry. It is laid
+out as the Extension's side panel, tabs, Settings and stylesheet included, so
+an Editor who knows one knows the other; the two are kept in step by hand. The website
 and editing-tool entries are unchanged, and a test pins that they do not reach
 it. The Extension keeps its own view.
 

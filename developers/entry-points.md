@@ -73,8 +73,21 @@ however you like and subscribe with `panel.subscribe`.
 
 `createPanelView` is the addon's panel on its own: plain DOM over
 `createPanelStore`, for a Host that wants a working panel without writing a
-view. It is a session's sink directly, it includes the Diagnostics pane, and
-`PANEL_CSS` is its stylesheet, written for a shadow root. `createLog` is the
+view. It is laid out as the Extension's side panel (Translation, Page and Log
+tabs, Settings behind a gear) and is a session's sink directly. Beyond the
+sink it takes:
+
+| Option or call | Use |
+| --- | --- |
+| `setMarkers(items, url?)` | What a scan found, `{ id, key, value, attribute? }` in page order, to fill the **Page** tab. Without it the tab lists the Hidden translations only. |
+| `openMarker`, `flash` | What a **Page** row does when clicked and pointed at. A session's `openMarker(id)` and `flashMarker(id)` fit. |
+| `theme` | `{ get, set, subscribe }` for **Settings**. Without it the choice is remembered and styles nothing. |
+| `header` | An element of yours to put the Settings gear in. Without it the view draws a header of its own. |
+| `site` | The page's origin, so a **Used on** address elsewhere says it opens a new tab. |
+
+`PANEL_CSS` is its stylesheet, written for a shadow root: the Extension's
+stylesheet with `:root` read as the host, dark when the host carries
+`data-tms-theme="dark"`. `createLog` is the
 diagnostic log, for a Host that wants to add entries of its own. This is the only view code in the Core, and the
 other two entries do not reach it.
 
