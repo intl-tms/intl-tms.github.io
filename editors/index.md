@@ -10,7 +10,9 @@ tools.
 ## What you need
 
 - **Google Chrome.**
-- **The Intl TMS extension.** See [Install and switch on](./install).
+- **The Intl TMS extension**, from the Chrome Web Store. See
+  [Install and switch on](./install), and [the extension](/extension) for
+  what it does.
 - **A Config URL** for the website you want to edit. It is a full address
   beginning with `https://` (or `http://` for a website on your own machine),
   and the website's developer gives it to you.

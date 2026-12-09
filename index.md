@@ -16,6 +16,9 @@ hero:
       text: Editor guide
       link: /editors/
     - theme: alt
+      text: Chrome extension
+      link: /extension
+    - theme: alt
       text: Demo app on GitHub
       link: https://github.com/intl-tms/demo-app
 
@@ -29,6 +32,7 @@ features:
   - title: Off means off
     details: With editing switched off, your output is byte-for-byte what it would be without Intl TMS.
   - title: On the website and in Storybook
+    link: /extension
     details: Editors use a Chrome extension on the running website. Developers can switch the same editing on in Storybook with an addon configured in code.
   - title: No runtime dependencies
     details: Web-standard APIs only. The request handler is one function from a Request to a Response.
@@ -61,7 +65,8 @@ library.
 - **You want to see it running first.** Clone the
   [demo app](https://github.com/intl-tms/demo-app) and follow its
   [README](https://github.com/intl-tms/demo-app#running-it).
-- **You edit translations.** Go to the [Editor guide](/editors/).
+- **You edit translations.** Go to the [Editor guide](/editors/), or see
+  what [the Chrome extension](/extension) does first.
 
 ## Credits
 
