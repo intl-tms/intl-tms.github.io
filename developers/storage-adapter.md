@@ -78,6 +78,63 @@ The Core only passes it on and records nothing itself. Leave the parameter out
 if you do not need it. Keep such columns out of what `getValues` returns; the
 editing tools have no use for them.
 
+### Read-only fields
+
+A `readonly` field in your [schema](./configuration.md) shows a fact your
+website knows and an Editor cannot change: a character limit, where a string is
+used, who owns it. The configuration only declares the field, with its name and
+label. The value comes from your adapter: `getValues` returns it in each
+Locale's row, alongside `value`.
+
+It is never written back. The handler strips Read-only Fields from every save,
+so `saveValue` never receives one, and nothing needs storing. Work the value out
+on each read instead, from wherever it already lives.
+
+The demo app shows a character limit per key. The configuration declares the
+field:
+
+```ts
+fields: [{ type: "readonly", name: "charLimit", label: "Char limit" }],
+```
+
+The limits sit in a JSON file beside the messages, keyed the same way, and
+`getValues` adds one to every row it returns:
+
+```ts
+import limits from '../messages/limits.json'; // {"checkout.title": 24, ...}
+
+async getValues(key) {
+  const rows = await loadRows(key); // your stored rows, by Locale
+  const limit = (limits as Record<string, number>)[key];
+  if (limit === undefined) return rows;
+  return Object.fromEntries(
+    Object.entries(rows).map(([locale, row]) => [locale, { ...row, charLimit: limit }])
+  );
+}
+```
+
+The panel shows the value as text under the field's label. A string is shown
+as it is; any other value is shown as JSON. A row with no value, or an empty
+string, shows a dash.
+
+#### A length limit
+
+To have the panel count the translation against that limit, name the field in
+`valueField.maxLengthField`:
+
+```ts
+schema: {
+  valueField: { type: "textarea", maxLengthField: "charLimit" },
+  fields: [{ type: "readonly", name: "charLimit", label: "Char limit" }],
+},
+```
+
+The field must be `readonly`, and its value a whole number (`24` or `"24"`).
+Under the translation the panel shows `10 / 24 characters`, live as the Editor
+types, and warns once it runs over. Save still works: copy can rightly run long
+in one language, so the Editor decides. A row with no number has no count, and
+the server does not enforce the limit.
+
 ## Prove yours with the conformance suite
 
 ```ts

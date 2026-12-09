@@ -10,13 +10,13 @@ resolveConfig({
   sourceLocale: "en",                          // optional; must be one of the locales
   endpoints: { values, usageReport, usageRead }, // optional overrides; key templates need {key}
   schema: {
-    valueField: { type: "textarea" },          // "text" (default) | "textarea"
+    valueField: { type: "textarea" },          // "text" (default) | "textarea"; optional maxLengthField
     fields: [                                  // text | textarea | select | readonly
       { type: "select", name: "status", required: true, options: [{ label: "Draft", value: "draft" }] },
     ],
     toolbar: { search: true, filters: [{ field: "status" }] },
   },
-  colors: { highlight: "#8b5cf6", active: "#5b21b6" },  // the defaults; your brand goes here
+  colors: { highlight: "#7a5f45", active: "#4f3d2e" },  // the defaults; your brand goes here
   scanAttributes: ["data-tooltip"],            // added to aria-label, alt, title, placeholder
 });
 ```
@@ -29,8 +29,8 @@ resolveConfig({
 | `basePath` | unless `endpoints.values` is given | Absolute URL of the mount point. |
 | `sourceLocale` | no | Must be one of `locales`. |
 | `endpoints` | no | Overrides for `values`, `usageReport` and `usageRead`. Key templates need `{key}`. |
-| `schema.valueField` | no | `"text"` (default) or `"textarea"`. |
-| `schema.fields` | no | Extra columns per translation: `text`, `textarea`, `select` or `readonly`. |
+| `schema.valueField` | no | `type`: `"text"` (default) or `"textarea"`. `maxLengthField`: a `readonly` field holding a length limit the panel counts against; see [A length limit](./storage-adapter.md#a-length-limit). |
+| `schema.fields` | no | Extra columns per translation: `text`, `textarea`, `select` or `readonly`. A `readonly` field's value comes from your adapter: see [Read-only fields](./storage-adapter.md#read-only-fields). |
 | `schema.toolbar` | no | Search and filters for the panel toolbar. |
 | `colors` | no | The outline drawn around an editable translation. See [Brand colours](#brand-colours). |
 | `scanAttributes` | no | Attributes to scan in addition to `aria-label`, `alt`, `title` and `placeholder`. |
@@ -38,13 +38,16 @@ resolveConfig({
 ## Brand colours
 
 Edit mode draws an outline around every marked translation on your page. Both
-colours default to the editing panel's own violet accent, so the page and the
+colours default to the editing panel's own walnut accent, so the page and the
 panel beside it read as one tool:
 
 | Colour | Default | Where it is drawn |
 | --- | --- | --- |
-| `highlight` | `#8b5cf6` | 2px around every marked translation; 3px while Alt is held. An attribute-only translation gets the same colour, dashed. |
-| `active` | `#5b21b6` | The translation currently open in the panel, and the brief flash when an Editor points at a row in the panel's Page list. |
+| `highlight` | `#7a5f45` | 2px around every marked translation; 3px while Alt is held. An attribute-only translation gets the same colour, dashed. |
+| `active` | `#4f3d2e` | The translation currently open in the panel, and the brief flash when an Editor points at a row in the panel's Page list. |
+
+These are the defaults from Core 0.3.2. Earlier versions default to violet,
+`#8b5cf6` and `#5b21b6`.
 
 Set either, or both, to your own brand:
 
