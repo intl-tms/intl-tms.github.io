@@ -410,6 +410,11 @@ A website with a `[locale]` segment needs nothing extra from Intl TMS:
 - Leave the route at `src/app/api/tms/[...path]/route.ts`, outside the
   `[locale]` segment.
 
+## Using react-intl?
+
+[Getting started with react-intl](./react-intl) is this guide with react-intl
+in place of next-intl.
+
 ## Not using Next.js?
 
 Nothing in the Core is specific to Next.js or next-intl. Any website does the
