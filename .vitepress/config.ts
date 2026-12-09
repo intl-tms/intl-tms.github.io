@@ -44,6 +44,7 @@ export default defineConfig({
           items: [
             {text: 'Configuration', link: '/developers/configuration'},
             {text: 'Storage adapter', link: '/developers/storage-adapter'},
+            {text: 'History', link: '/developers/history'},
             {text: 'Wire contract', link: '/developers/wire-contract'},
             {text: 'Signing Editors in', link: '/developers/editors-login'},
             {text: 'Security', link: '/developers/security'},

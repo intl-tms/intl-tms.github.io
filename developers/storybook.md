@@ -269,7 +269,7 @@ tabs, and the Editor's own Settings behind a gear in its bar:
 
 | Tab | What it shows |
 | --- | --- |
-| **Translation** | The open key in every Locale, by name and code: the Locale the story is rendered in (**shown now**), the Source Locale (**source**), **edited** and **empty** cues, a **Languages** picker to narrow the rows, your Schema's Fields, the [length count](./storage-adapter#a-length-limit) when the Schema names a limit, **Save all**, **Cancel** and **Used on**. |
+| **Translation** | The open key in every Locale, by name and code: the Locale the story is rendered in (**shown now**), the Source Locale (**source**), **edited** and **empty** cues, a **Languages** picker to narrow the rows, your Schema's Fields, the [length count](./storage-adapter#a-length-limit) when the Schema names a limit, **Save all**, **Cancel**, **Used on** and, when your website [keeps one](./history), **History**. |
 | **Page** | Every translation the story holds, from the last scan: visible text first, then **Not visible** (attributes). Search, an **Unsaved** scope and the order. Pointing at a row flashes it in the story; clicking opens it, as an Alt-click would. |
 | **Log** | What each step actually did. See [the Log](#the-log). |
 

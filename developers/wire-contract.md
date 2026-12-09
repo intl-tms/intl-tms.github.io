@@ -11,6 +11,7 @@ is still just a key.
 | PUT | `/keys/{key}` | write | One Locale's partial write; `{ ok: true }` |
 | POST | `/usage` | write | One page's sightings; `{ ok: true, count }` |
 | GET | `/usage/{key}` | read | Where a key is used, most recent first; `[]` when none |
+| GET | `/keys/{key}/history` | read | One page of the key's [history](#history), newest first: `{ entries, next? }`. Served only with a `history` hook |
 
 The `/config` address is the **Config URL** an Editor pastes into the Extension.
 
@@ -58,6 +59,43 @@ Every member is optional. Only `sourceMessage` changes what an Editor sees
 today; the rest travel for editing tools to use. Passing `metadata` adds
 `meta` to the served `capabilities`, so a tool can tell whether asking is
 worthwhile.
+
+## History
+
+Served only when `createHandler` is given a [`history` hook](./history). The
+served configuration then carries `history` in `capabilities` and an absolute
+`endpoints.history` template ending in `/keys/{key}/history`.
+
+```http
+GET /api/tms/keys/checkout.title/history?locale=da&cursor=r-118
+```
+
+| Query | Meaning |
+| --- | --- |
+| `locale` | Only this Locale's entries. Must be a configured Locale, or `400`. |
+| `cursor` | Where the previous page ended, exactly as its `next` said. Opaque to the Core. |
+
+Both are optional, and an empty value is no value. The answer is newest first:
+
+```json
+{
+  "entries": [
+    { "id": "r-121", "locale": "da", "value": "Betal nu", "fields": { "status": "approved" }, "at": "2026-12-01T10:00:00.000Z", "by": { "id": "u-1", "name": "Ada" } }
+  ],
+  "next": "r-121"
+}
+```
+
+| Member | What it is |
+| --- | --- |
+| `id` | Unique among the key's entries. |
+| `locale` | The Locale the change was made to. |
+| `value`, `fields` | The row as it was after the change. A column that was not recorded is absent. |
+| `at` | When, ISO 8601. |
+| `by` | Who, `{ id, name? }`, when the website recorded it. |
+| `next` | Where the next, older page starts. Absent on the last page. |
+
+Nothing else is sent: the handler rebuilds every entry from these members.
 
 ## Writes and conflicts
 
