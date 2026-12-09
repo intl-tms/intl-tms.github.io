@@ -41,6 +41,21 @@ marked when something fails).
 2. You are signed out of the website, or your account may not edit. Sign in to
    the website in another tab, go back, and Alt-click the text again.
 
+## The History line says "Couldn’t load history"
+
+Click the line to try again. If it fails again, open the **Log** tab: it has a
+`HISTORY FAILED` line. The usual reasons are the same as for
+["Could not load other locales"](#the-panel-says-could-not-load-other-locales):
+you are signed out, or the website cannot be reached.
+
+## There is no History line
+
+The website keeps no history, or has not said so yet:
+
+- Not every website keeps one. Ask its developers.
+- After the Extension is updated, reload the page once so the panel learns
+  what the website offers.
+
 ## Save shows ✗
 
 Open the **Log** tab. The line after `FAILED` says which:

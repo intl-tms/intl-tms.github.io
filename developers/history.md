@@ -143,7 +143,10 @@ After a save, history reloads, so the change just made appears in the line.
 Reading history is the `read` operation, judged by your `authorize` like any
 other read.
 
-The Storybook addon and the Extension both show History.
+The Storybook addon and the Extension (from version 0.7.0) both show History.
+How Editors use it is in the
+[Editor guide](/editors/editing#history). To build it into your own editing
+tool, see [Building your own editing tool](./entry-points#building-your-own-editing-tool).
 
 ## Releases and snapshots
 

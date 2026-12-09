@@ -20,6 +20,14 @@ It is one example of an integration, not the reference for one. Its storage
 choice and the way it reads saved values are its own; yours can be anything
 that satisfies the [storage adapter](./storage-adapter) contract.
 
+## History
+
+The demo keeps a [history](./history): every save is added to a `revisions`
+collection in MongoDB, with who saved it, and the handler is given a `history`
+hook that reads it back a page at a time. Save a text twice, Alt-click it
+again, and the line under its key says when it changed and by whom. Click the
+line to see each version and restore one.
+
 ## Storybook
 
 The demo app also has a Storybook with the [Storybook addon](./storybook) set

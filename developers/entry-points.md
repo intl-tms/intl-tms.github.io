@@ -39,7 +39,7 @@ The list of public names on each entry is pinned by a test.
 | Usage helpers | `aggregateUsage`, `isHttpUrl` |
 | History | `readHistoryEntry` |
 | Panel store | `createPanelStore` |
-| Panel logic | `buildChanges`, `changedColumns`, `shouldRenderToolbar`, `resolveToolbarFilters`, `visibleLocales`, `hiddenErrors`, `usagePath`, `relativeTime`, `conflictNotice`, `explainSaveFailure`, `fieldText`, `PANEL_TEXT` |
+| Panel logic | `buildChanges`, `changedColumns`, `shouldRenderToolbar`, `resolveToolbarFilters`, `visibleLocales`, `hiddenErrors`, `usagePath`, `relativeTime`, `wordDiff`, `conflictNotice`, `explainSaveFailure`, `fieldText`, `PANEL_TEXT` |
 | Shared rule | `isSharedKey`, `SHARED_NOTICE` |
 
 ### Building your own editing tool
@@ -60,6 +60,30 @@ session.start(document);
 
 The panel store is the session's sink directly. Render `panel.getState()`
 however you like and subscribe with `panel.subscribe`.
+
+To show [history](./history), hand the store a loader and the served
+configuration. History is offered only when the configuration's `capabilities`
+include `history`:
+
+```ts
+const panel = createPanelStore({
+  persist: (changes) => session.save(panel.getState().selection!.key, changes),
+  loadHistory: (key, query) => client.readHistory(key, query),
+});
+panel.setConfig(served); // its capabilities say whether history is served
+```
+
+- `panel.loadHistory()` reads the open key's first page; the built-in view
+  calls it whenever a key opens. `panel.loadMoreHistory()` reads the next one.
+- `getState().history` is `{ available, status, entries, more }`, where
+  `status` is `idle`, `loading`, `loaded` or `error`, and entries are newest
+  first.
+- `panel.restore(entryId)` puts an entry's value and writable Fields into the
+  draft. It saves nothing.
+- After a save that stored something, loaded history reloads by itself.
+- `wordDiff(from, to)` gives the `same`, `added` and `removed` runs between two
+  values, for showing what a restore would change. `readHistoryEntry` checks an
+  entry that crossed a boundary you do not trust, such as a message.
 
 ## `@intl-tms/core/storybook` (Storybook addon)
 

@@ -20,6 +20,9 @@ For the Extension to work, a website must:
 - declare each page's language in `<html lang>`, spelled as (or matching, up
   to case and `_`/`-`) one of the configured locales.
 
+Optionally, it can keep a [history](./history) of its translations: the
+Extension then shows when each text last changed, and every earlier version.
+
 It must never cache a marked response for another visitor, and never treat the
 cookie as authorization: anyone can set a cookie. Protection is the handler's
 `authorize`, built over a [login for Editors](./editors-login). The Extension

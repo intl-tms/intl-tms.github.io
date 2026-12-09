@@ -47,6 +47,26 @@ possibly appearing in more than one place. The rule is by name alone: it tests
 only the start of the key, needs no `.` after the prefix, and never checks
 where the key is really used. See [Shared translations](./shared-translations).
 
+### History is the website's, read through a hook
+
+The Core stores nothing, so it keeps no history either. A website that keeps
+one hands `createHandler` a `history` hook, and the Core serves it, advertises
+it and shows it; without the hook nothing changes. It is a hook beside the
+adapter, not a fifth adapter operation, so the adapter contract stays four
+operations. Entries are rebuilt from the wire's members only, so a database row
+handed over whole leaks nothing. Restoring fills the draft and saves nothing:
+there is no restore route, and a restore is an ordinary, checked save. See
+[History](./history).
+
+### History is read when a key opens
+
+The panel says under the key when the text last changed, which needs the
+newest entry, so the first page is read as soon as a key opens: one history
+read per opened key, on websites that serve history. Every version is in a
+sheet over the panel, opened from that line. An earlier design kept History
+closed under **Used on** and read nothing until it was opened; Editors did not
+find it.
+
 ## Storybook addon
 
 ### Configured in the preview file, with no Storybook import

@@ -19,7 +19,7 @@ The panel has three tabs:
 
 | Tab | What it shows |
 | --- | --- |
-| **Translation** | The text you clicked, in every language. |
+| **Translation** | The text you clicked, in every language, and, when the website keeps one, its [history](#history). |
 | **Page** | Every text on the page that you can edit. See [Everything on the page](#everything-on-the-page). |
 | **Log** | What each step did, for when something goes wrong. See [Troubleshooting](./troubleshooting). |
 
@@ -108,3 +108,29 @@ the row to edit it.
 Under the languages, **Used on** lists the other pages where this text has been
 seen. Click a page to go there. A page on a different website opens in a new
 tab.
+
+## History
+
+When the website keeps a history of its texts, a line under the key says when
+the text last changed and, if the website records it, who changed it:
+
+> Changed 2h ago by Ada Jensen · 6 versions **View →**
+
+A **+** after the number means there are older versions still to load. A
+website that keeps no history shows no line.
+
+Click the line to see every earlier version, newest first, over the panel:
+
+- **Language** shows only one language's versions.
+- **Compared with now** shows what restoring a version would do to what you
+  have in the panel now, typing included: struck-through words go, marked
+  words come back.
+- **Current** marks a version that is already what you have.
+- **Restore** puts a version back into its language, and closes the list. A
+  language you had hidden comes back so you can see it. Nothing is saved yet:
+  check it and click **Save all**, or click **Cancel**.
+- **Show older** loads earlier versions.
+
+Close the list with **×**, the **Escape** key, or by clicking beside it.
+
+After you save, the line updates to show your change.
