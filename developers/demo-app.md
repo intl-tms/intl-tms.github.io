@@ -16,6 +16,10 @@ withdraw the Editor role, disable an account, the emergency stop). The session
 and the checks are real; only the provider is fake. See
 [Signing Editors in](./editors-login).
 
+Two more apps in the repository run the same integration over other
+messages: `apps/next-intl-extracted` uses next-intl's extracted messages, and
+`apps/react-intl-app` uses [react-intl](./react-intl).
+
 It is one example of an integration, not the reference for one. Its storage
 choice and the way it reads saved values are its own; yours can be anything
 that satisfies the [storage adapter](./storage-adapter) contract.

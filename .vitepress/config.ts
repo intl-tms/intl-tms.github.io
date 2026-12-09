@@ -42,6 +42,7 @@ export default defineConfig({
           items: [
             {text: 'How it works', link: '/developers/'},
             {text: 'Getting started with Next.js', link: '/developers/getting-started'},
+            {text: 'Getting started with react-intl', link: '/developers/react-intl'},
             {text: 'Try the demo app', link: '/developers/demo-app'}
           ]
         },

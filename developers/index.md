@@ -27,10 +27,11 @@ messages/*.json ──► Intl TMS marks them ──► your i18n library ──
 Take Intl TMS out and the website renders exactly as before. Take the i18n
 library out and there is nothing left to edit.
 
-These docs use [next-intl](https://next-intl.dev) as the i18n library, because
-the guide and the demo app are Next.js websites. The Core itself has no
-next-intl code in it and works with any library that takes a tree of message
-strings.
+These docs mostly use [next-intl](https://next-intl.dev) as the i18n library,
+because the guide and the demo app are Next.js websites. The Core itself has no
+next-intl code in it and works with any library that takes message strings:
+[Getting started with react-intl](./react-intl) does the same with
+[react-intl](https://formatjs.github.io/docs/react-intl/).
 
 ## The pieces
 
@@ -73,6 +74,7 @@ your preview file instead of a cookie; the rest is the same. See
 
 - [Getting started](./getting-started): add the Core to a Next.js website, file
   by file.
+- [Getting started with react-intl](./react-intl): the same with react-intl.
 - [Storage adapter](./storage-adapter): the four functions you write to keep
   what Editors save.
 - [Try the demo app](./demo-app): see a working integration first.
