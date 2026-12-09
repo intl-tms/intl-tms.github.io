@@ -1,6 +1,6 @@
 # Privacy
 
-*Last updated: 29 October 2026*
+*Last updated: 9 December 2026*
 
 Intl TMS is open-source software. It has no servers, no accounts and no
 analytics. Nothing described on this page is ever sent to the people who make
@@ -19,6 +19,7 @@ The extension uses Chrome's own storage. It stores:
 | --- | --- | --- |
 | The websites you switched editing on for (their origins, such as `https://example.com`) | `chrome.storage.sync` | To remember where editing is on. |
 | The configuration address you typed, if any | `chrome.storage.sync` | To find a website's endpoints. |
+| Your theme choice: Light, Dark or Device | `chrome.storage.sync` | So the side panel and the popup look the way you chose. |
 | Part of each website's configuration: its languages, field names and endpoint addresses | `chrome.storage.local` | So the side panel works when Chrome restarts the extension. |
 | For each open tab on a website you switched on: the text you last clicked, its translation key, its translations in every language, the hidden texts the side panel lists, and whether the website lets you edit, with the name it knows you by | `chrome.storage.session` | So the side panel keeps its place when Chrome pauses the extension, and can show `Editing as <your name>`. Kept in memory only, and cleared when you close the tab or Chrome. |
 
@@ -26,7 +27,7 @@ Chrome syncs `chrome.storage.sync` between the browsers you are signed in to
 with your Google account, if you have sync switched on. That sync is done by
 Google under
 [Google's privacy policy](https://policies.google.com/privacy), not by Intl TMS.
-Only the first two rows are synced.
+Only the first three rows are synced.
 
 The extension holds **no credential**: no password, no token and no key. It
 signs nothing in; you sign in on the website itself. Your name, as the website
@@ -94,7 +95,9 @@ and covers it in their own privacy notice.
 
 The Storybook addon runs inside a developer's Storybook and sends requests
 only to the endpoints that Storybook is configured with. Its editing token is
-kept in that browser tab only, and is forgotten when the tab is closed.
+kept in that browser tab only, and is forgotten when the tab is closed. The
+panel's theme choice (Light, Dark or Device) is kept in that Storybook's local
+storage, under `intl-tms.theme`, and nowhere else.
 
 ## Changes
 

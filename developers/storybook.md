@@ -233,7 +233,7 @@ const tms = createStorybookAddon({ config: "https://app.example.com/api/tms/conf
 - **The view never receives the token, the code or the secret.** The actions
   do the signing in; the view only shows the state and calls them.
 - **A view that throws** is removed and the addon's own line takes its place,
-  with the error in [Diagnostics](#diagnostics). Signing in keeps working.
+  with the error in [the Log](#the-log). Signing in keeps working.
 - The area is inside the panel's shadow root, where your page's stylesheets do
   not reach: style it inline, or render a `<style>` element with it.
 
@@ -259,13 +259,33 @@ escape hatch, not a supported way to sign in.
 5. Edit any Locale in the panel and click **Save all**.
 
 Text that lives in an attribute (`aria-label`, `alt`, `title`, `placeholder`)
-has nothing to click. It is listed under **Hidden translations** in the panel:
-point at a row to flash the element, click it to edit.
+has nothing to click. It is on the panel's **Page** tab, under **Not
+visible**: point at a row to flash the element, click it to edit.
 
-## Diagnostics
+## The panel
 
-The panel ends with a collapsed **Diagnostics** pane, the same one the
-Extension's panel has. It logs what each step actually did:
+The panel is the Extension's side panel, docked in the preview. It has three
+tabs, and the Editor's own Settings behind a gear in its bar:
+
+| Tab | What it shows |
+| --- | --- |
+| **Translation** | The open key in every Locale, by name and code: the Locale the story is rendered in (**shown now**), the Source Locale (**source**), **edited** and **empty** cues, a **Languages** picker to narrow the rows, your Schema's Fields, the [length count](./storage-adapter#a-length-limit) when the Schema names a limit, **Save all**, **Cancel** and **Used on**. |
+| **Page** | Every translation the story holds, from the last scan: visible text first, then **Not visible** (attributes). Search, an **Unsaved** scope and the order. Pointing at a row flashes it in the story; clicking opens it, as an Alt-click would. |
+| **Log** | What each step actually did. See [the Log](#the-log). |
+
+Opening a translation brings **Translation** forward; nothing else switches
+tabs. **Settings** offers **Light**, **Dark** and **Device**, which follows
+`prefers-color-scheme`. The choice is kept in the preview's local storage under
+`intl-tms.theme`, so it outlives a reload and is shared by every Storybook tab
+of the same origin.
+
+Everything Editors read about the panel in
+[Edit and save](/editors/editing#the-panel) applies here too.
+
+### The Log
+
+The **Log** tab is the same log the Extension's panel has. It logs what each
+step actually did:
 
 | Entry | Logged when |
 | --- | --- |
@@ -275,10 +295,10 @@ Extension's panel has. It logs what each step actually did:
 | `save` | A save is sent (`PUT <key>` with exactly what was sent), and how it ended: `saved`, `refused: changed elsewhere`, `FAILED` or `THREW`, with the answer. |
 | `why` | A failed save, explained in words: the status and the website's reason for each Locale. |
 
-The pane opens by itself when something fails and stays collapsed otherwise.
-**Copy** puts the whole log on the clipboard, for a bug report; **Clear**
-empties it. The log keeps the newest 200 entries and is gone when Storybook
-reloads.
+When something fails, the **Log** tab is marked until it is read; the panel
+never switches to it by itself. **Copy** puts the whole log on the clipboard,
+for a bug report; **Clear** empties it. The log keeps the newest 200 entries
+and is gone when Storybook reloads.
 
 ## Options
 
@@ -370,7 +390,7 @@ lists the website's pages, and opens one in a new tab.
 
 The panel is rendered inside the preview frame, in a shadow root, so story
 styles and panel styles cannot reach each other. It works in docs mode as well.
-**Hide** in its header reduces it to a tab in the corner when it covers what
+**Hide** in its bar reduces it to a tab in the corner when it covers what
 you are looking at; clicking a text opens it again.
 
 It is not a tab in Storybook's addon panel. That would need Storybook's manager
@@ -398,7 +418,7 @@ const tms = createStorybookAddon({ config, request: (url, init) => handler(new R
 | What you see | Why |
 | --- | --- |
 | No outlines with the switch on | The messages are not marked. Check that the story's messages go through `tms.mark` and that `tms.decorator` is in `decorators`. |
-| "The editing configuration could not be loaded" in the panel | The address did not answer with a configuration. The reason follows the colon, and is also under [Diagnostics](#diagnostics) and in the console, prefixed `[intl-tms]`. A blocked cross-origin request shows up here: see [step 4](#_4-allow-storybook-s-origin). |
+| "The editing configuration could not be loaded" in the panel | The address did not answer with a configuration. The reason follows the colon, and is also in [the Log](#the-log) and in the console, prefixed `[intl-tms]`. A blocked cross-origin request shows up here: see [step 4](#_4-allow-storybook-s-origin). |
 | A row is missing for a Locale | The panel shows the Locales of the configuration. Check `locales` in `resolveConfig`. |
 | Saving shows `✗` and the console reports a blocked cross-origin request | Storybook's origin is not in `cors.origins`. The website answers `403`, and the browser keeps the answer from the addon. |
 | The panel shows no **Sign in**, and "could not be loaded … status 401" | The website does not offer Storybook's sign-in: pass `pairing` to `createHandler` (see [step 5](#_5-let-editors-sign-in)). |
@@ -406,7 +426,8 @@ const tms = createStorybookAddon({ config, request: (url, init) => handler(new R
 | The panel says the browser blocked the sign-in pop-up | Allow pop-ups for the Storybook's address. A custom sign-in view must call `signIn()` directly in the click handler. |
 | The pop-up says "This sign-in was not asked for by a workbench this website knows" | The Storybook's origin is not in `cors.origins`, or is written differently (scheme, port). |
 | The pop-up says it "cannot reach the workbench" | The pop-up lost its link to Storybook, usually because of a `Cross-Origin-Opener-Policy` header on the website's pages. Exempt `{basePath}/pair` and the sign-in pages from it. |
-| Saving fails and the status line does not say why | Open **Diagnostics** in the panel: the `why` entry has the status and the website's reason for each Locale. |
+| Saving fails and the status line does not say why | Open the panel's **Log** tab: the `why` entry has the status and the website's reason for each Locale. |
+| The panel's theme is not the one you chose | The choice is kept in the preview's local storage. A preview whose storage is blocked (some sandboxed embeds) follows the device instead. |
 | The wrong row is marked "shown now" | The addon could not tell the story's Locale. Pass a `locale` function. |
 | Typing a letter in the panel triggers a Storybook shortcut | It should not: key events are stopped at the panel. Check that nothing else re-dispatches them. |
 | The story shows the bundled text although the panel shows a newer one | The message needs the formatter, so it is only replaced on the story's next render: change the Locale and back, or an arg. If it is plain text, look for a failed read in the browser's network tab. |

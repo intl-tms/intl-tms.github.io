@@ -3,13 +3,45 @@
 ## Edit a text
 
 1. Hold **Alt** (**Option** on a Mac) and click any outlined text. The side
-   panel opens beside the page with that text in every language. The language
-   the page is showing is marked **on this page**.
-2. Change what you want, in as many languages as you want.
+   panel opens beside the page, on its **Translation** tab, with that text in
+   every language. The language the page is showing is marked **on this
+   page**, and the website's own language is marked **source**.
+2. Change what you want, in as many languages as you want. A language you
+   changed is marked **edited**; one with no text yet is marked **empty**.
 3. Click **Save all**. The line under the buttons shows a tick for each
    language that was saved, and the page shows the new text.
 
 **Cancel** puts everything back to what was loaded.
+
+## The panel
+
+The panel has three tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Translation** | The text you clicked, in every language. |
+| **Page** | Every text on the page that you can edit. See [Everything on the page](#everything-on-the-page). |
+| **Log** | What each step did, for when something goes wrong. See [Troubleshooting](./troubleshooting). |
+
+Clicking a text on the page always brings **Translation** forward. When
+something fails, the **Log** tab is marked, but the panel stays where you are.
+
+The gear in the panel's top corner opens **Settings**, where you choose
+**Light**, **Dark** or **Device** (follows your computer's setting). Press the
+gear again, or choose a tab, to go back.
+
+### Choosing the languages you see
+
+With many languages, use **Languages** above the rows to show only the ones you
+work on. Tick them one by one, or use a quick set: **All**, **None**, **Empty**
+(no text yet) or **Edited**. The language on the page is always shown. Your
+choice stays as you move from text to text.
+
+### Length limits
+
+If the website gives a text a length limit, the panel counts as you type, for
+example `10 / 24 characters`, and says how far over you are. It does not stop
+you saving: whether a longer text fits is your call.
 
 ## Moving around with edit mode on
 
@@ -58,12 +90,18 @@ there. The panel cannot split a Shared text.
 Your developer decides which texts get the badge. A text without it can still
 appear in more than one place, and **Used on** shows that too.
 
-## Text you cannot see
+## Everything on the page
 
-Some translations are not visible on the page: tooltips, labels read by screen
-readers, placeholder text. They are listed in the panel under **Hidden on this
-page**. Point at a row to see where it is on the page; click the row to edit
-it.
+The **Page** tab lists every text on the page you can edit, with the number of
+them on the tab itself. Point at a row to see where it is on the page; click
+the row to edit it.
+
+- Texts you can see come first. Below them, under **Not visible**, are the
+  ones you cannot see: tooltips, labels read by screen readers, placeholder
+  text. Each says where it lives, such as `aria-label`.
+- Search by the text or its key, and sort by **Page order** or **By key**.
+- A dot marks a text with changes you have not saved. **Unsaved** shows only
+  those, so you can find them again before you leave the page.
 
 ## Used on
 

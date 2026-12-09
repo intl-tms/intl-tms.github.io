@@ -34,8 +34,8 @@ closed or answered with a refusal. Click **On** again and choose **Allow**.
 
 ## The panel says "Could not load other locales"
 
-The panel is showing only the text from the page. Open **Diagnostics** at the
-bottom of the panel (it opens by itself when something fails).
+The panel is showing only the text from the page. Open the **Log** tab (it is
+marked when something fails).
 
 1. The Config URL is wrong or the website is down.
 2. You are signed out of the website, or your account may not edit. Sign in to
@@ -43,7 +43,7 @@ bottom of the panel (it opens by itself when something fails).
 
 ## Save shows ✗
 
-Open **Diagnostics**. The line after `FAILED` says which:
+Open the **Log** tab. The line after `FAILED` says which:
 
 | It says | What to do |
 | --- | --- |
@@ -64,5 +64,5 @@ Not a fault. Someone else changed the same text while you had it open: see
 
 ## Asking for help
 
-**Copy** in Diagnostics puts the whole log on the clipboard. Send it to whoever
+**Copy** on the **Log** tab puts the whole log on the clipboard. Send it to whoever
 supports the website.
