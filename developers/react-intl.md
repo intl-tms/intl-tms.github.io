@@ -50,7 +50,7 @@ npm install @intl-tms/core
 
 The first file tells Intl TMS which locales exist and where its endpoints are
 served. It is the same file as in the
-[Next.js guide](./getting-started#_4-describe-your-setup); use your website's
+[Next.js guide](./getting-started#_1-describe-your-setup); use your website's
 own locales.
 
 ::: code-group
@@ -130,6 +130,9 @@ returns through `prepareMessages`, so `createIntl` and `IntlProvider` both get
 the marked messages:
 
 ```ts
+import {prepareMessages} from '@/tms/messages';
+
+// …in the helper that loads a locale's messages:
 const messages = (await import(`../messages/${locale}.json`)).default;
 return prepareMessages(messages); // [!code highlight]
 ```
@@ -194,7 +197,7 @@ identity provider: see [Signing Editors in](./editors-login). The cookie
 
 ## 5. Check it and edit a text
 
-From here it is the [Next.js guide](./getting-started#_9-check-that-it-works)
+From here it is the [Next.js guide](./getting-started#_5-check-that-it-works)
 again: start the app, sign in at `/editors/sign-in`, paste the Config URL
 `http://localhost:3000/api/tms/config` into the Extension, switch it on, then
 hold **Alt** and click a text.

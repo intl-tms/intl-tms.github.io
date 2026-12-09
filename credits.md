@@ -11,9 +11,9 @@ Intl TMS is not an i18n library. In the Next.js guide, the demo app's
 picks the locale, formats plurals and dates, and routes between languages.
 Intl TMS only adds a way to edit the messages next-intl renders.
 
-- The [getting started guide](/developers/getting-started) follows the shape
-  of next-intl's
-  [App Router setup](https://next-intl.dev/docs/getting-started/app-router).
+- The [getting started guide](/developers/getting-started) leaves the
+  next-intl setup to next-intl's
+  [App Router guide](https://next-intl.dev/docs/getting-started/app-router).
 - The [demo app](https://github.com/intl-tms/demo-app) is a next-intl website
   with Intl TMS added on top.
 
