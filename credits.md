@@ -35,7 +35,8 @@ There, react-intl does all the real work: it formats every message, on the
 server and in client components, with ICU plurals, dates and rich text. Intl
 TMS only adds a way to edit the messages react-intl renders.
 
-- The [react-intl guide](/developers/react-intl) follows the shape of FormatJS's
+- The [react-intl guide](/developers/react-intl) leaves the react-intl setup
+  to FormatJS's
   [Next.js App Router guide](https://formatjs.github.io/docs/guides/nextjs-app-router).
 - The demo app's locale matching uses
   [`@formatjs/intl-localematcher`](https://formatjs.github.io/docs/polyfills/intl-localematcher).

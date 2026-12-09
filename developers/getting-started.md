@@ -412,8 +412,8 @@ A website with a `[locale]` segment needs nothing extra from Intl TMS:
 
 ## Using react-intl?
 
-[Getting started with react-intl](./react-intl) is this guide with react-intl
-in place of next-intl.
+[Getting started with react-intl](./react-intl) adds Intl TMS to a website
+set up with react-intl.
 
 ## Not using Next.js?
 
