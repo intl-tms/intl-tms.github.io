@@ -94,7 +94,7 @@ export default defineConfig({
     outline: [2, 3],
     footer: {
       message:
-        'Under development, not for production. Released under the MIT License. ' +
+        'Released under the MIT License. ' +
         '<a href="/credits">Credits</a> · <a href="/privacy">Privacy</a>'
     }
   }
