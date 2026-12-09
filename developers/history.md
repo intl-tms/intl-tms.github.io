@@ -120,9 +120,15 @@ answer from the file's commit log.
 
 ## What Editors see
 
-The panel shows a **History** section under **Used on**, closed. Nothing is
-loaded until an Editor opens it, because most openings never need it; while it
-stays open, each key the Editor opens loads its own. **Show older** asks for the
+Under the key, the panel shows one line: when the text last changed, by whom if
+your entry says, and how many versions there are, for example "Changed 2h ago
+by Ada Jensen · 6+ versions". To show it, the panel reads the first page of
+history as soon as a key opens, so your hook is called once for every key an
+Editor opens.
+
+Pressing the line opens every version in a sheet over the panel. A **Language**
+select narrows it to one language. Each version that differs from the draft
+shows what restoring it would change, word by word. **Show older** asks for the
 next page with your cursor.
 
 **Restore** puts an entry's value and its writable Fields into that Locale's
@@ -132,12 +138,12 @@ any edit, including the [conflict check](./wire-contract#writes-and-conflicts),
 or presses Cancel. There is no restore endpoint and nothing new to authorize:
 a restore is an ordinary save.
 
-After a save, history that is showing reloads, so the change just made appears.
+After a save, history reloads, so the change just made appears in the line.
 
 Reading history is the `read` operation, judged by your `authorize` like any
 other read.
 
-The Storybook addon supports History today. The Extension will follow.
+The Storybook addon and the Extension both show History.
 
 ## Releases and snapshots
 
