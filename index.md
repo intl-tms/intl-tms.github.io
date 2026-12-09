@@ -5,6 +5,9 @@ hero:
   name: Intl TMS
   text: Edit translations on the page they appear on
   tagline: An in-context translation management system. Alt-click any text on your website, edit it in every language, and save.
+  image:
+    src: /icon.svg
+    alt: The Intl TMS mark, a page with one line of text outlined
   actions:
     - theme: brand
       text: Developer docs

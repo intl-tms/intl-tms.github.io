@@ -1,0 +1,15 @@
+<!--
+  The favicon: the Extension repository's icon/icon-small.svg, the mark it
+  ships at 16 and 32 pixels. Edit it there and copy the result here.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="frame"><rect width="128" height="128" rx="26" /></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="128" height="128" fill="#322828" />
+    <rect x="6" y="8" width="116" height="112" rx="19" fill="#fbf8f4" />
+    <rect x="24" y="28" width="54" height="11" rx="5.5" fill="#cbbdac" />
+    <rect x="20" y="54" width="88" height="38" rx="11" fill="none" stroke="#7a5f45" stroke-width="11" />
+  </g>
+</svg>
