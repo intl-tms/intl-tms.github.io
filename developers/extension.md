@@ -5,7 +5,10 @@ It is a Host of `@intl-tms/core`: the Core owns the editing logic, and the
 Extension owns what only a browser extension can do.
 
 Repository: [intl-tms/extension](https://github.com/intl-tms/extension). How an
-Editor uses it is in the [Editor guide](/editors/).
+Editor uses it is in the [Editor guide](/editors/); what it offers them is on
+[The Chrome extension](/extension).
+
+<InstallExtension />
 
 ## What your website must do
 
@@ -48,7 +51,8 @@ pnpm test:e2e    # builds dist-e2e/ and runs the real-browser suite (first: pnpm
 ```
 
 Load `dist` through `chrome://extensions` → **Developer mode** → **Load
-unpacked**.
+unpacked**. Switch off the copy from the Chrome Web Store while you do, so
+only one Intl TMS runs on the website.
 
 ## Layout
 

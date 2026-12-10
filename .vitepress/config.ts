@@ -25,6 +25,7 @@ export default defineConfig({
       {text: 'Developers', link: '/developers/', activeMatch: '^/developers/'},
       {text: 'Editors', link: '/editors/', activeMatch: '^/editors/'},
       {text: 'IT', link: '/it/', activeMatch: '^/it/'},
+      {text: 'Extension', link: '/extension'},
       {text: 'Demo app', link: `${org}/demo-app`},
       {
         text: 'About',

@@ -2,6 +2,20 @@
 
 ## Install
 
+<InstallExtension />
+
+1. Click **Add to Chrome** above. It opens Intl TMS in the Chrome Web Store.
+2. Click **Add to Chrome** there, then **Add extension** when Chrome asks.
+3. Pin **Intl TMS** to the toolbar so its icon is always there: click the
+   puzzle-piece icon beside the address bar, then the pin beside **Intl TMS**.
+
+The extension starts with access to no website at all. It does nothing on any
+site until you switch it on there. Chrome keeps it up to date by itself.
+
+### Load it from source
+
+To try a version that is not released yet, load it from a folder instead:
+
 1. Get the extension's `dist` folder from your developer. (Developers: see
    [Building it](/developers/extension#building-it).)
 2. Open `chrome://extensions` in Chrome.
@@ -9,8 +23,9 @@
 4. Choose **Load unpacked** and pick the `dist` folder.
 5. Pin **Intl TMS** to the toolbar so its icon is always there.
 
-The extension starts with access to no website at all. It does nothing on any
-site until you switch it on there.
+An extension loaded this way does not update itself: load the new folder when
+your developer gives you one. Have only one Intl TMS switched on at a time,
+from the store or from a folder, never both.
 
 ## Switch it on
 

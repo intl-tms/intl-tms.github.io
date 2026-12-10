@@ -221,8 +221,9 @@ That address, `http://localhost:3000/api/tms/config`, is your **Config URL**.
 
 ## 6. Edit a text
 
-1. Build and load the Extension. It installs the Core from npm, so it can be
-   cloned anywhere:
+1. Install the Extension from the [Chrome Web Store](/extension), or build
+   and load it yourself. It installs the Core from npm, so it can be cloned
+   anywhere:
 
    ```bash
    git clone https://github.com/intl-tms/extension.git
