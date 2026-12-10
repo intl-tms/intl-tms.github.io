@@ -122,8 +122,9 @@ it **pairs**:
 2. The pop-up uses your [login for Editors](./editors-login). Someone who is
    not signed in is sent to your sign-in page and back. Someone signed in
    without the Editor role is told so, with your help text.
-3. For a permitted Editor, the pop-up hands Storybook a one-time code and
-   closes. Storybook exchanges the code, together with a secret only it holds,
+3. For a permitted Editor, the pop-up names the Storybook origin that asks
+   and the Editor. Once the Editor presses **Allow**, it hands Storybook a
+   one-time code and closes. Storybook exchanges the code, together with a secret only it holds,
    for a short-lived **editing token**.
 4. Storybook sends the token with every request to your website, and keeps it
    in that browser tab only: a reload keeps it, closing the tab forgets it.
@@ -162,13 +163,14 @@ export const handler = createHandler({
   adapter,
   authorize,
   pairing,
-  cors: { origins: ["http://localhost:6006", "https://storybook.example.com"] },
+  // localhost only in development: every page on a listed origin can open the pop-up.
+  cors: { origins: process.env.NODE_ENV === "development" ? ["http://localhost:6006"] : ["https://storybook.example.com"] },
 });
 ```
 
 | Option of `createPairing` | Meaning |
 | --- | --- |
-| `store` | `save`, `find(digest)`, `update`, `delete(digest)` (answering whether the record was there) and `deleteAllOf(id)`, over a table in your database. `createMemoryPairingStore()` is for tests and demos only. A record past its `endsAt` may be deleted at any time. |
+| `store` | `save`, `find(digest)`, `update`, `delete(digest)` (answering whether the record was there) and `deleteAllOf(id)`, over a table in your database. `update` replaces a record that is still there and **never creates one** (no upsert), so a token ended while it was being re-checked stays ended; it may answer whether the record was there. `createMemoryPairingStore()` is for tests and demos only. A record past its `endsAt` may be deleted at any time: delete them on a schedule. |
 | `signIn` | `(returnTo) => address`: your sign-in page, which sends the Editor to `returnTo`, a path on your website, afterwards. Accept only a path there, never another site. |
 | `session` | `(request) => { user, grant, signedInAt, checkedAt? }` or nothing: the Editors' session on the pop-up's request. `grant` is what your identity provider needs to check the user again (for Microsoft, the refresh token). |
 | `recheck` | `(user, grant) => { active: false }` or `{ active: true, user, grant }`: the user as they are now, for your check to judge. |

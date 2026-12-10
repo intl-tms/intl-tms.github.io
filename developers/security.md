@@ -53,10 +53,12 @@ has the setup and a recipe. In short, with the reasons there:
   send a session cookie to another site.
 - **Storybook signs in through a pop-up on your login**, which hands it a
   short-lived editing token, wherever it is published. The pop-up hands a
-  sign-in only to an origin you list; the one-time code is useless without a
+  sign-in only to an origin you list, and only after the Editor has seen which
+  origin asks and pressed **Allow**; the one-time code is useless without a
   secret only that Storybook holds; and the token lives as long as a session,
   is re-checked as often, and is judged by your `authorize`. Only digests of
-  codes and tokens are stored.
+  codes and tokens are stored. Every page on a listed origin can open the
+  pop-up, so list `localhost` only in development.
 
 ## `authorize` is required and has no default
 
@@ -83,8 +85,16 @@ All network input is validated and rebuilt before it reaches your adapter: it
 never receives an undeclared field, an unlisted Locale, a Read-only Field, a
 Select value outside its options, or an object where a string belongs.
 
-Stored usage URLs must be http or https, checked where they enter. Tools that
-follow one should check again with `isHttpUrl`.
+Stored usage URLs must be http or https, checked where they enter, and on an
+origin that may call the endpoints: the website's own, or one listed in
+`cors.origins`. Another Editor is offered a stored URL as a link, so a URL on
+any other site is refused. Tools that follow one should check again with
+`isHttpUrl`.
+
+A usage report carries at most `USAGE_REPORT_MAX_KEYS` keys of at most
+`USAGE_KEY_MAX_LENGTH` characters each. Markers are not signed: any text on a
+page can carry one, including text a visitor wrote, so the keys a page reports
+are not proof that the website rendered them.
 
 ## Cross-origin access
 
@@ -113,8 +123,8 @@ If a browser extension talks to your endpoints from its own origin, list that
 origin in `cors.origins`.
 
 The [Storybook addon](./storybook) always does: a Storybook is its own origin.
-List it (`http://localhost:6006` in development, and a deployed Storybook's
-address if Editors use one), and remember that listing an origin only lets its
+List it (`http://localhost:6006` in development only, and a deployed
+Storybook's address if Editors use one), and remember that listing an origin only lets its
 requests through to `authorize`. Storybook carries an editing token, never your
 session cookie, so leave `cors.credentials` off for it. Do not loosen `authorize` to
 make Storybook work.
