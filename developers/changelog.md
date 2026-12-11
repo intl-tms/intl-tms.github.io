@@ -10,10 +10,10 @@ you upgrade; each says what.
 stability promise; pin an exact version if you build on `@intl-tms/core/tools`
 or `@intl-tms/core/storybook`.
 
-### Unreleased
+### 0.6.0
 
 Security fixes from a review of how the Core, the Extension and a website's
-login for Editors work together. They are not in `0.5.0` on npm.
+login for Editors work together.
 
 - **Breaking: the pairing store records ends.** `PairingStore` has two new
   required methods, `markEnded(id, at)` and `endedAt(id)`. A sign-out or the
@@ -121,6 +121,11 @@ The first release, under the MIT license.
 
 The Chrome extension. Its version is shown beside "Intl TMS" in the Side
 Panel's header.
+
+### 0.9.1
+
+- Uses `@intl-tms/core` 0.6.0: History's word diff is bounded, so one long
+  value cannot freeze the panel.
 
 ### 0.9.0
 
