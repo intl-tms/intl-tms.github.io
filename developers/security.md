@@ -8,8 +8,10 @@
 - **The Core is not an identity provider.** Your website signs Editors in;
   every request is allowed or denied by the `authorize` check you build, and it
   is only as safe as that check and your login.
-- **The Core sets no limit on request body size or request rate.** Set both in
-  your server or proxy in front of the request handler.
+- **The Core sets no limit on request rate.** Set it in your server or proxy
+  in front of the request handler. It reads at most `REQUEST_BODY_MAX_BYTES`
+  (1 MiB) of a body, and 4 KB on the open pairing route (413 above); set a
+  smaller body limit there too if you want one.
 - **The demo app's sign-in is not authentication.** Its stand-in identity
   provider lets anyone pick any demo account. Copy its session and checks, not
   its sign-in.
@@ -86,13 +88,17 @@ never receives an undeclared field, an unlisted Locale, a Read-only Field, a
 Select value outside its options, or an object where a string belongs.
 
 Stored usage URLs must be http or https, checked where they enter, and on an
-origin that may call the endpoints: the website's own, or one listed in
-`cors.origins`. Another Editor is offered a stored URL as a link, so a URL on
+origin that may call the endpoints: the website's own (from the configured
+base path, never from the request's Host), or one listed in `cors.origins`.
+Another Editor is offered a stored URL as a link, so a URL on
 any other site is refused. Tools that follow one should check again with
 `isHttpUrl`.
 
 A usage report carries at most `USAGE_REPORT_MAX_KEYS` keys of at most
-`USAGE_KEY_MAX_LENGTH` characters each. Markers are not signed: any text on a
+`USAGE_KEY_MAX_LENGTH` characters each, a title of at most
+`USAGE_TITLE_MAX_LENGTH` and a URL of at most `USAGE_URL_MAX_LENGTH`
+characters. A write's value and each field are at most
+`WRITE_VALUE_MAX_LENGTH` characters. Markers are not signed: any text on a
 page can carry one, including text a visitor wrote, so the keys a page reports
 are not proof that the website rendered them.
 

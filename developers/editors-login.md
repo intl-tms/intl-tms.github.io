@@ -222,7 +222,9 @@ export async function recheck(grant: string): Promise<Recheck> {
   starting with a single `/`, keep that in the pending cookie too. Refuse one
   that holds a backslash, a space or any control character before you check
   it: browsers drop tabs and line breaks and read `\` as `/`, so `/\t/evil.example`
-  is `//evil.example` to them. The demo's `safeReturn` does this. Storybook's
+  is `//evil.example` to them. Check the path again after resolving it:
+  `/.//evil.example` resolves to `//evil.example`, so refuse a resolved path
+  that starts with `//`. The demo's `safeReturn` does both. Storybook's
   sign-in pop-up comes here that way, through the `signIn` of
   [its pairing](./storybook#_5-let-editors-sign-in).
 - `GET /editors/callback` reads `code` and `state`, calls `finishSignIn`,
