@@ -10,6 +10,18 @@ you upgrade; each says what.
 stability promise; pin an exact version if you build on `@intl-tms/core/tools`
 or `@intl-tms/core/storybook`.
 
+### Unreleased
+
+Documentation only: no code changes.
+
+- The npm description and the README's opening say what the package does,
+  name the [Intl TMS extension for Chrome](https://chromewebstore.google.com/detail/intl-tms/cnapjcipohjhobjhkmigljjfkagjcbke)
+  and Storybook, and give the install line. New keywords: `react-intl`,
+  `storybook`, `chrome-extension`.
+- The README describes 0.6.0 correctly: the pairing routes in the wire table,
+  `413 payload-too-large` among the statuses, where a stored usage URL may
+  point, and body and value limits no longer listed as not built.
+
 ### 0.6.0
 
 Security fixes from a review of how the Core, the Extension and a website's
