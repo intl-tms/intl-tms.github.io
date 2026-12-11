@@ -23,7 +23,7 @@ served without asking `authorize` first: each decides for itself.
 
 | Method | Path | Answers |
 | --- | --- | --- |
-| GET | `/pair?origin=…&challenge=…` | The pop-up page. Someone not signed in is sent (`303`) to your sign-in page and back. Otherwise the page posts `{ type: "intl-tms-pair", code }` to `origin`, or `{ type, refused: "forbidden", help? }` for someone who may not edit, and closes. `origin` must be listed in `cors.origins`; `challenge` is the URL-safe base64 SHA-256 of a secret only the Storybook holds. |
+| GET | `/pair?origin=…&challenge=…` | The pop-up page. Someone not signed in is sent (`303`) to your sign-in page and back. Otherwise the page names `origin` and the Editor, and posts `{ type: "intl-tms-pair", code }` to `origin` once the Editor presses **Allow**, or `{ type, refused: "forbidden", help? }` for someone who may not edit, and closes. `origin` must be listed in `cors.origins`; `challenge` is the URL-safe base64 SHA-256 of a secret only the Storybook holds. |
 | POST | `/pair/token` | `{ code, proof }` from the origin the code was handed to, within 60 seconds: `{ token, name? }`. The code is used up whatever the outcome; anything wrong answers `400` with code `invalid-request`. |
 | POST | `/pair/end` | Ends the token in the `tms-editing-token` header; `204`. |
 
@@ -120,6 +120,7 @@ Every error is `{ error, code }`.
 | `404` | No such route |
 | `405` | Wrong method (with `Allow`) |
 | `409` | Write conflict |
+| `413` | Body too large (code `payload-too-large`): over 1 MiB, or 4 KB on `/pair/token` |
 | `415` | Write not sent as JSON |
 | `500` | Fixed generic body |
 

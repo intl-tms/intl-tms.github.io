@@ -120,7 +120,7 @@ other two entries do not reach it.
 
 The baseline is complete. These improvements are specified but deliberately
 left for later: lazy and excluded Catalog marking, the gate helper, batch
-writes, atomic conflicts, size limits on bodies, keys and values, incremental
+writes, atomic conflicts, a length limit on keys in the path, incremental
 and time-sliced scanning, bulk read and prefetch, request cancellation,
 server-side message guards, rate limits, the diagnostics endpoint, localisable
 panel text, undo, per-row save state, and real-browser tests.
