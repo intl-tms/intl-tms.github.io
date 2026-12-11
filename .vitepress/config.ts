@@ -71,7 +71,8 @@ export default defineConfig({
           text: 'Reference',
           items: [
             {text: 'Entry points', link: '/developers/entry-points'},
-            {text: 'Design decisions', link: '/developers/decisions'}
+            {text: 'Design decisions', link: '/developers/decisions'},
+            {text: 'Changelog', link: '/developers/changelog'}
           ]
         }
       ],

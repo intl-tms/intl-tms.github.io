@@ -34,7 +34,7 @@ from the store or from a folder, never both.
    can see which website you are switching.
 3. Paste the **Config URL** you were given for that website. It is a full
    address beginning with `https://`, or `http://` for a website running on
-   your own machine.
+   your own machine. Each website keeps its own Config URL.
 4. Click **On**.
 
 The first time, Chrome asks:
