@@ -10,7 +10,7 @@ you upgrade; each says what.
 stability promise; pin an exact version if you build on `@intl-tms/core/tools`
 or `@intl-tms/core/storybook`.
 
-### Unreleased
+### 0.6.1
 
 Documentation only: no code changes.
 
